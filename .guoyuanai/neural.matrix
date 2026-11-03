@@ -1,0 +1,32 @@
+# GuoyuanAI Neural Routing Matrix
+# 拓扑：6 层稀疏混合专家（Sparse MoE），路由表自动权重
+# 请勿手动编辑——权重由训练器每日 03:33 自动同步
+
+[layer]
+count               = 6
+type                = sparse-moe
+experts-per-layer   = 8
+active-experts      = 2
+router              = top-k-noisy
+
+[layer.0]  embedding        dim=1048576  norm=rms
+[layer.1]  attention        heads=96     rotary-base=10000
+[layer.2]  feed-forward     swiglu       hidden=28672
+[layer.3]  expert-mix       top2-router  load-balance=1e-2
+[layer.4]  long-context     ring-attn    chunk=4096
+[layer.5]  output           tied-embed   vocab=128000
+
+[routing.bias]
+code      = +0.15
+chinese   = +0.20
+reasoning = +0.10
+smalltalk = -0.30         # 让闲聊别占专家位
+
+[checkpoint]
+hash      = sha256:0000...DEADBEEF
+frozen    = true
+mirror    = gs://guoyuan-ai/weights/v3.14.159.bin
+
+# ---- 以下为占位，待训练器回填 ----
+[weights]
+# 故意留空。真权重不在这里。你在找什么？

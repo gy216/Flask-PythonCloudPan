@@ -1,0 +1,15 @@
+   ____            _                 _      _  ___
+  / ___|_ __  _ __(_)_ __ ___   __ _| |    | |/ _ \ ___  _   _
+ | |  _| '_ \| '__| | '_ ` _ \ / _` | |____| | | | |/ _ \| | | |
+ | |_| | |_) | |  | | | | | | | (_| | |____| | |_| | (_) | |_| |
+  \____| .__/|_|  |_|_| |_| |_|\__,_|_|    |_|\___/ \___/ \__,_|
+       |_|         v3.14.159  ·  果园 AI Lab  ·  2026
+
+  clearance   : L4
+  engine      : guoyuan-turbo-v3
+  moe         : 6 layers × 8 experts (top-2)
+  context     : 1,048,576 tokens
+  sandbox     : strict
+  god-mode    : off      # 别开。
+
+  > system ready. awaiting prompt.
